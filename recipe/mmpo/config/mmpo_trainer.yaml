@@ -1,0 +1,23 @@
+# recipe/mmpo/config/mmpo_trainer.yaml
+# The MMPO config overrides default verl ppo_trainer.yaml.
+
+hydra:
+  searchpath:
+    - file://verl/trainer/config
+
+defaults:
+  - ppo_trainer
+  - _self_
+
+algorithm:
+  adv_estimator: mmpo
+  mmpo:
+    unbiased: true
+    T: 4
+  
+actor_rollout_ref:
+  rollout:
+    val_kwargs:
+      temperature: 0.6
+      top_p: 0.95
+      do_sample: true
